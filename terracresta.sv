@@ -267,6 +267,7 @@ localparam CONF_STR = {
     "P3o0,Invert Sprite X-Axis,Off,On;",
     "P3o1,Invert Sprite Y-Axis,Off,On;",
     "DIP;",
+    "O7,Autosave Hiscores,Off,On;",
     "-;",
     "R0,Reset;",
     "J1,Button 1,Button 2,Button 3,Start,Coin,Pause;",
@@ -298,6 +299,8 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 
     .ioctl_download(ioctl_download),
     .ioctl_upload(ioctl_upload),
+    .ioctl_upload_req(ioctl_upload_req),
+    .ioctl_upload_index(8'd6),
     .ioctl_wr(ioctl_wr),
     .ioctl_addr(ioctl_addr),
     .ioctl_dout(ioctl_dout),
@@ -330,6 +333,42 @@ wire  [7:0] ioctl_index;
 wire [24:0] ioctl_addr;
 wire  [7:0] ioctl_dout;
 wire  [7:0] ioctl_din;
+
+// Adaptación de hiscores: J. M. Artés, 2026 (GPL-3.0-or-later).
+wire hs_req, hs_valid, hs_write, hs_ready, hs_busy, hs_configured;
+wire [31:0] hs_addr;
+wire [7:0] hs_wdata;
+wire [7:0] hs_rdata = hs_addr[0] ? ram68k_dout[7:0] : ram68k_dout[15:8];
+wire hs_bg_n;
+reg hs_granted = 0;
+reg [1:0] hs_cycles = 0;
+// BR/BG/BGACK adquiere el bus al terminar el ciclo de CPU en curso.
+always @(posedge clk_sys) begin
+    if (reset || !hs_req) hs_granted <= 0;
+    else if (!hs_bg_n && m68k_as_n) hs_granted <= 1;
+    if (reset || !hs_granted || !hs_valid) hs_cycles <= 0;
+    else if (clk_16M && hs_cycles != 2) hs_cycles <= hs_cycles + 1'b1;
+end
+assign hs_ready = hs_granted && hs_valid && hs_cycles == 2;
+// Mantener el dato hasta la confirmación garantiza un flanco real de RAM,
+// incluso si mem_valid llega cuando clk_16M ya está alto.
+wire hs_ram_write = hs_granted && hs_valid && hs_write && hs_cycles < 2
+                    && hs_addr[31:13] == (32'h020000 >> 13) && pcb == 0;
+assign hs_pause = 1'b0;
+assign ioctl_wait = hs_busy;
+jtframe_hiscore #(.HS_SCOREWIDTH(7), .CFG_ADDRESSWIDTH(2), .CFG_LENGTHWIDTH(2)) hiscores (
+    .clk(clk_sys), .reset(reset), .autosave(status[7]),
+    .cfg_download(ioctl_download && ioctl_index == 5),
+    .data_download(ioctl_download && ioctl_index == 6),
+    .data_upload(ioctl_upload && ioctl_index == 6),
+    .ioctl_upload_req(ioctl_upload_req), .ioctl_wr(ioctl_wr),
+    .ioctl_addr({2'b0, ioctl_addr}), .OSD_STATUS(OSD_STATUS),
+    .data_from_hps(ioctl_dout), .data_to_hps(ioctl_din),
+    .takeover_req(hs_req), .takeover_ack(hs_granted),
+    .mem_valid(hs_valid), .mem_write(hs_write), .mem_addr(hs_addr),
+    .mem_wdata(hs_wdata), .mem_ready(hs_ready), .mem_rdata(hs_rdata),
+    .save_busy(hs_busy), .configured(hs_configured)
+);
 
 wire [21:0] gamma_bus;
 
@@ -1074,16 +1113,16 @@ fx68k fx68k (
     .FC0(m68k_fc[0]),
     .FC1(m68k_fc[1]),
     .FC2(m68k_fc[2]),
-    .BGn(),
+    .BGn(hs_bg_n),
     .oRESETn(m68k_reset_n_o),
     .oHALTEDn(m68k_halted_n),
 
     // input
     .VPAn( m68k_vpa_n ),  
-    .DTACKn( m68k_dtack_n | pause_cpu ),     
+    .DTACKn( m68k_dtack_n | (pause_cpu && !hs_req) ),
     .BERRn(1'b1), 
-    .BRn(1'b1),  
-    .BGACKn(1'b1),
+    .BRn(!hs_req),
+    .BGACKn(!hs_granted),
     
     .IPL0n(m68k_ipl2_n),
     .IPL1n(1'b1),
@@ -1437,9 +1476,9 @@ dual_port_ram #(.LEN(65536)) rom64kx8_L (
 // main 68k ram high    
 dual_port_ram #(.LEN(4096)) ram4kx8_H (
     .clock_a ( clk_16M ),
-    .address_a ( m68k_a[12:1] ),
-    .wren_a ( !m68k_rw & m68k_ram_cs & !m68k_uds_n ),
-    .data_a ( m68k_dout[15:8]  ),
+    .address_a ( hs_granted ? hs_addr[12:1] : m68k_a[12:1] ),
+    .wren_a ( hs_granted ? (hs_ram_write && !hs_addr[0]) : (!m68k_rw & m68k_ram_cs & !m68k_uds_n) ),
+    .data_a ( hs_granted ? hs_wdata : m68k_dout[15:8] ),
     .q_a (  ram68k_dout[15:8] ),
     );
 
@@ -1447,9 +1486,9 @@ dual_port_ram #(.LEN(4096)) ram4kx8_H (
 // 0x200 shared with sound cpu            
 dual_port_ram #(.LEN(4096)) ram4kx8_L (
     .clock_a ( clk_16M ),
-    .address_a ( m68k_a[12:1] ),
-    .wren_a ( !m68k_rw & m68k_ram_cs & !m68k_lds_n ),
-    .data_a ( m68k_dout[7:0]  ),
+    .address_a ( hs_granted ? hs_addr[12:1] : m68k_a[12:1] ),
+    .wren_a ( hs_granted ? (hs_ram_write && hs_addr[0]) : (!m68k_rw & m68k_ram_cs & !m68k_lds_n) ),
+    .data_a ( hs_granted ? hs_wdata : m68k_dout[7:0] ),
     .q_a ( ram68k_dout[7:0] ),
      
      .clock_b ( clk_sys ),
