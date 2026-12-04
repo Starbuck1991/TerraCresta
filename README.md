@@ -143,3 +143,7 @@ Kid no Hore Hore Daisakusen| 4-Way | <img src="https://user-images.githubusercon
 |--|
 |<table> <tr><th>Functions</th><th>Keymap</th></tr><tr><td>Layer (FG)</td><td>F7</td></tr><tr><td>Layer (BG)</td><td>F8</td></tr><tr><td>Layer (SP)</td><td>F9</td></tr> </table> |
 
+
+## High-score technical documentation
+
+See the [per-game technical documents](docs/highscores/README.md) for memory profiles, implementation details and the validation status of each game.
