@@ -338,7 +338,10 @@ wire  [7:0] ioctl_din;
 wire hs_req, hs_valid, hs_write, hs_ready, hs_busy, hs_configured;
 wire [31:0] hs_addr;
 wire [7:0] hs_wdata;
-wire [7:0] hs_rdata = hs_addr[0] ? ram68k_dout[7:0] : ram68k_dout[15:8];
+wire [7:0] hs_ram_rdata = hs_addr[0] ? ram68k_dout[7:0] : ram68k_dout[15:8];
+// Separar la salida de RAM del comparador y de la máquina de estados Hiscore.
+(* dont_retime *) reg [7:0] hs_rdata;
+(* dont_retime *) reg hs_read_valid = 0;
 wire hs_bg_n;
 reg hs_granted = 0;
 reg [1:0] hs_cycles = 0;
@@ -348,8 +351,13 @@ always @(posedge clk_sys) begin
     else if (!hs_bg_n && m68k_as_n) hs_granted <= 1;
     if (reset || !hs_granted || !hs_valid) hs_cycles <= 0;
     else if (clk_16M && hs_cycles != 2) hs_cycles <= hs_cycles + 1'b1;
+    if (reset || !hs_granted || !hs_valid) hs_read_valid <= 0;
+    else if (hs_cycles == 2 && !hs_read_valid) begin
+        hs_rdata <= hs_ram_rdata;
+        hs_read_valid <= 1;
+    end
 end
-assign hs_ready = hs_granted && hs_valid && hs_cycles == 2;
+assign hs_ready = hs_granted && hs_valid && hs_read_valid;
 // Mantener el dato hasta la confirmación garantiza un flanco real de RAM,
 // incluso si mem_valid llega cuando clk_16M ya está alto.
 wire hs_ram_write = hs_granted && hs_valid && hs_write && hs_cycles < 2
@@ -532,8 +540,9 @@ pll pll
 );
 
 reg [5:0] clk16_count;
-reg [5:0] clk8_count;
-reg [5:0] clk4_count;
+// Fase común explícita: la lectura del bus Z80 y su CPU usan estos divisores.
+reg [5:0] clk8_count = 0;
+reg [5:0] clk4_count = 0;
 reg [5:0] clk6_count;
 reg [15:0] clk_ym_count;
 
@@ -654,7 +663,13 @@ arcade_video #(256,24) arcade_video
     assign PALFLAG = status[2];
 `endif
 
-wire [11:0] spr_pix = sprite_line_buffer[hc_x];
+(* dont_retime *) reg [11:0] sprite_pixel_data;
+(* dont_retime *) reg [8:0] sprite_pixel_addr;
+(* dont_retime *) reg sprite_pixel_valid = 0;
+// Mostrar también la última escritura pendiente: conserva el ciclo visible
+// del píxel mientras la escritura física del búfer se registra un ciclo después.
+wire [11:0] spr_pix = (sprite_pixel_valid && sprite_pixel_addr < 9'd272 && sprite_pixel_addr == hc_x)
+                   ? sprite_pixel_data : sprite_line_buffer[hc_x];
 
 // prom_s = idx 
 
@@ -874,6 +889,9 @@ wire [3:0] sprite_trans_pen = (pcb == 0 || pcb == 1 || pcb == 3 ) ? 4'd0 : 4'd15
 // vblank handling 
 // process interrupt and sprite buffering
 always @ (posedge clk_sys ) begin
+    sprite_pixel_valid <= 0;
+    if (sprite_pixel_valid)
+        sprite_line_buffer[sprite_pixel_addr] <= sprite_pixel_data;
     if ( reset == 1 ) begin
         m68k_ipl2_n <= 1 ;
         int_ack <= 0;
@@ -915,6 +933,7 @@ always @ (posedge clk_sys ) begin
     end else if ( copy_sprite_state == 4 ) begin    
         // address 1 result
         sprite_tile[7:0] <= sprite_shared_ram_dout;
+        gfx3_tile[7:0] <= sprite_shared_ram_dout;
 
         sprite_shared_addr <= sprite_shared_addr + 1 ;
         copy_sprite_state <= 5; 
@@ -925,10 +944,12 @@ always @ (posedge clk_sys ) begin
 
         if ( pcb == 0 || pcb == 1 || pcb == 3 ) begin
             sprite_tile[9:8] <= { 1'b0, sprite_shared_ram_dout[1] };
+            gfx3_tile[9:8] <= { 1'b0, sprite_shared_ram_dout[1] };
         end else begin
 //			if( attrs&0x10 ) tile |= 0x100;
 //			if( attrs&0x02 ) tile |= 0x200;
             sprite_tile[9:8] <= { sprite_shared_ram_dout[1], sprite_shared_ram_dout[4] };
+            gfx3_tile[9:8] <= { sprite_shared_ram_dout[1], sprite_shared_ram_dout[4] };
         end
         
         // flip x?
@@ -980,6 +1001,7 @@ always @ (posedge clk_sys ) begin
     end else if (draw_sprite_state == 2) begin        
         // get current sprite attributes
         {sprite_tile,sprite_x_pos,sprite_y_pos,sprite_colour,sprite_flip_x,sprite_flip_y} <= sprite_buffer_dout; //[34:0];
+        gfx3_tile <= sprite_buffer_dout[32:23];
         draw_sprite_state <= 3;
         sprite_x_ofs <= 0;
     end else if (draw_sprite_state == 3) begin
@@ -988,9 +1010,9 @@ always @ (posedge clk_sys ) begin
         draw_sprite_state <= 3; 
         if ( vc >= sprite_y_pos && vc < ( sprite_y_pos + 16 ) ) begin  
             // fetch bitmap 
-            if ( p[3:0] != sprite_trans_pen ) begin
-                sprite_line_buffer[sprite_x_pos] <= p;
-            end
+            sprite_pixel_data <= p;
+            sprite_pixel_addr <= sprite_x_pos;
+            sprite_pixel_valid <= (p[3:0] != sprite_trans_pen);
             if ( sprite_x_ofs < 15 ) begin
                 sprite_x_pos <= sprite_x_pos + 1;
                 sprite_x_ofs <= sprite_x_ofs + 1;
@@ -1033,12 +1055,12 @@ wire   [16:0] gfx3_addr ;
 always @ (*) begin
     if ( pcb == 0 || pcb == 1 || pcb == 3 ) begin
         // terra cresta / amazon
-        gfx3_addr = { 1'b0, flipped_x[1], sprite_tile[8:0], flipped_y[3:0], flipped_x[3:2] };
+        gfx3_addr = { 1'b0, flipped_x[1], gfx3_tile[8:0], flipped_y[3:0], flipped_x[3:2] };
         
         p = { prom_u[sprite_tile[8:1]][3:0], sprite_colour, gfx3_pix};
     end else begin
         // hori
-        gfx3_addr = { flipped_x[1],       sprite_tile[9:0], flipped_y[3:0], flipped_x[3:2] };
+        gfx3_addr = { flipped_x[1],       gfx3_tile[9:0], flipped_y[3:0], flipped_x[3:2] };
 
         p = { prom_u[{sprite_tile[9],sprite_tile[7:2],sprite_tile[8]}][3:0], sprite_colour[3:1], 1'b0, gfx3_pix};
     end
@@ -1077,7 +1099,9 @@ reg  [63:0] sprite_buffer_din;
 wire [63:0] sprite_buffer_dout;
 reg  sprite_buffer_w;
 
-reg  [9:0]  sprite_tile ;  // terra cresta has 512 tiles ,  HORE HORE Kid has 1024
+reg  [9:0]  sprite_tile = 0;  // terra cresta has 512 tiles ,  HORE HORE Kid has 1024
+// Copia actualizada en los mismos ciclos: separar la ROM de los usos de paleta.
+(* dont_merge, dont_retime *) reg [9:0] gfx3_tile = 0;
 reg  [7:0]  sprite_y_pos;
 reg  [8:0]  sprite_x_pos;
 reg  [3:0]  sprite_colour;
@@ -1235,28 +1259,39 @@ reg [7:0] dac1;
 reg [7:0] dac2;
 
 
+// El Z80 cambia su bus en las subidas de clk_8M. Capturar dos ciclos de
+// clk_sys después permite asentar el decodificador antes de z80_din.
+// La CPU no consume el dato hasta la siguiente subida de clk_8M.
+reg z80_read_sample = 0;
+reg [7:0] z80_latch_sample;
+reg z80_latch_main_write = 0;
+always @(posedge clk_sys) begin
+    z80_read_sample <= clk_4M;
+    if (clk_4M) begin
+        z80_latch_sample <= sound_latch;
+        // Si el 68000 escribe en el ciclo original del borrado, su dato
+        // conserva la prioridad frente al borrado del Z80 ahora diferido.
+        z80_latch_main_write <= clk_16M && !m68k_rw && sound_latch_cs;
+    end
+    if (z80_read_sample && !z80_rd_n) begin
+        if (z80_rom_cs) z80_din <= z80_rom_data;
+        else if (z80_ram_cs) z80_din <= z80_ram_dout;
+        else if (z80_latch_clr_cs) z80_din <= 0;
+        // Conservar el valor del latch que se habría leído en el ciclo original.
+        else if (z80_latch_r_cs) z80_din <= z80_latch_sample;
+        else z80_din <= 0;
+    end
+end
+
 always @ (posedge clk_sys) begin
      if ( clk_4M == 1 ) begin
-
         z80_wait_n <= 1;
-        
-        if ( z80_rd_n == 0 ) begin 
-            if ( z80_rom_cs ) begin
-                z80_din <= z80_rom_data;
-            end else if ( z80_ram_cs ) begin
-                z80_din <= z80_ram_dout;
-            end else if ( z80_latch_clr_cs ) begin
-                // todo
-                z80_din <= 0;
-                      sound_latch <= 8'h0;
-                     
-            end else if ( z80_latch_r_cs ) begin
-                z80_din <= sound_latch;
-                // todo
-            end else begin
-                z80_din <= 8'h00;
-            end
-        end
+    end
+
+    // Los registros de sonido se capturan en la misma fase estable que DI.
+    if (z80_read_sample) begin
+        if (!z80_rd_n && !z80_rom_cs && !z80_ram_cs && z80_latch_clr_cs && !z80_latch_main_write)
+            sound_latch <= 8'h0;
         
         sound_wr <= 0 ;
         if ( z80_wr_n == 0 ) begin 

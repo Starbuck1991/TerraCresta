@@ -1,0 +1,1001 @@
+{
+  "date": "2026-12-04",
+  "quartus": "19.1.0 Build 670 Lite Edition",
+  "device": "5CSEBA6U23I7",
+  "setname": "terracre",
+  "rbf": "TerraCresta_Hiscore.rbf",
+  "rbf_sha256": "d5529c2e14c50511651ade82951efabd458866c11f2271e555ff4480282b2496",
+  "all_reported_margins_nonnegative": true,
+  "design_fully_constrained": false,
+  "setup_negative_destinations": 0,
+  "hold_negative_destinations": 0,
+  "physical_validation": "El usuario no percibe defectos gráficos y comunica que los récords parecen funcionar; autoriza sustituir la versión previa.",
+  "source_sha256_lf": {
+    "files.qip": "da21d530de91884996566360f3d302acd1b8e73f18fd554bd783beda316e92ca",
+    "terracresta.sdc": "8e42aa0994cd214e92c225480a9f62f3eaa5130ae0867839a06f75eca36075f8",
+    "terracresta.sv": "76110c94e4221b6c9b54dee9ba1df71236d370ba547e6e3f0c34b7df780aa91b",
+    "rtl/jtframe_hiscore.v": "b603d195ce85807f77038c8ae4a632706ee5fbb1745a3f1bdf7f95a6e643100b"
+  },
+  "published_margins": [
+    {
+      "type": "Slow 1100mV 100C Model Setup 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.664,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.789,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'tc_clk_8M'",
+      "slack_ns": 0.877,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'tc_clk_16M'",
+      "slack_ns": 2.164,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'tc_clk_4M'",
+      "slack_ns": 2.451,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'tc_clk_6M'",
+      "slack_ns": 2.888,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 3.936,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'spi_sck'",
+      "slack_ns": 4.744,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'FPGA_CLK1_50'",
+      "slack_ns": 5.855,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'FPGA_CLK2_50'",
+      "slack_ns": 12.58,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Setup 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 15.645,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.255,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'tc_clk_4M'",
+      "slack_ns": 0.323,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.335,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'FPGA_CLK1_50'",
+      "slack_ns": 0.339,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 0.353,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.359,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'spi_sck'",
+      "slack_ns": 0.383,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'tc_clk_16M'",
+      "slack_ns": 0.399,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'FPGA_CLK2_50'",
+      "slack_ns": 0.428,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'tc_clk_8M'",
+      "slack_ns": 0.446,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Hold 'tc_clk_6M'",
+      "slack_ns": 0.752,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Recovery 'tc_clk_8M'",
+      "slack_ns": 1.099,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Recovery 'tc_clk_4M'",
+      "slack_ns": 3.162,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Recovery 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 3.784,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Recovery 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 7.486,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Recovery 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 7.566,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Recovery 'FPGA_CLK1_50'",
+      "slack_ns": 14.993,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Removal 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.638,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Removal 'FPGA_CLK1_50'",
+      "slack_ns": 1.272,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Removal 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 1.437,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Removal 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 1.745,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Removal 'tc_clk_8M'",
+      "slack_ns": 2.166,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Removal 'tc_clk_4M'",
+      "slack_ns": 2.633,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.041,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]'",
+      "slack_ns": 1.122,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.196,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 1.937,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 3.593,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 3.773,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'spi_sck'",
+      "slack_ns": 4.21,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'tc_clk_8M'",
+      "slack_ns": 8.977,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'FPGA_CLK1_50'",
+      "slack_ns": 9.163,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'FPGA_CLK2_50'",
+      "slack_ns": 9.217,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'tc_clk_6M'",
+      "slack_ns": 9.252,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'tc_clk_16M'",
+      "slack_ns": 9.294,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'tc_clk_4M'",
+      "slack_ns": 9.332,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'FPGA_CLK3_50'",
+      "slack_ns": 9.73,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 100C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 18.928,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.675,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.738,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'tc_clk_8M'",
+      "slack_ns": 1.768,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'tc_clk_16M'",
+      "slack_ns": 2.578,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'tc_clk_4M'",
+      "slack_ns": 2.732,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'tc_clk_6M'",
+      "slack_ns": 3.272,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 4.077,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'spi_sck'",
+      "slack_ns": 5.02,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'FPGA_CLK1_50'",
+      "slack_ns": 5.676,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'FPGA_CLK2_50'",
+      "slack_ns": 12.338,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Setup 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 15.008,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.161,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.233,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 0.298,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'FPGA_CLK1_50'",
+      "slack_ns": 0.31,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.329,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'tc_clk_4M'",
+      "slack_ns": 0.349,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'spi_sck'",
+      "slack_ns": 0.364,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'tc_clk_16M'",
+      "slack_ns": 0.388,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'FPGA_CLK2_50'",
+      "slack_ns": 0.403,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'tc_clk_8M'",
+      "slack_ns": 0.492,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Hold 'tc_clk_6M'",
+      "slack_ns": 0.685,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Recovery 'tc_clk_8M'",
+      "slack_ns": 1.665,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Recovery 'tc_clk_4M'",
+      "slack_ns": 3.297,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Recovery 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 3.887,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Recovery 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 7.566,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Recovery 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 7.755,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Recovery 'FPGA_CLK1_50'",
+      "slack_ns": 15.107,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Removal 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.572,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Removal 'FPGA_CLK1_50'",
+      "slack_ns": 1.185,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Removal 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 1.362,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Removal 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 1.637,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Removal 'tc_clk_8M'",
+      "slack_ns": 1.734,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Removal 'tc_clk_4M'",
+      "slack_ns": 2.454,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.041,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]'",
+      "slack_ns": 1.122,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.196,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 1.905,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 3.579,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 3.751,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'spi_sck'",
+      "slack_ns": 4.217,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'tc_clk_8M'",
+      "slack_ns": 8.957,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'tc_clk_6M'",
+      "slack_ns": 9.249,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'tc_clk_4M'",
+      "slack_ns": 9.279,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'FPGA_CLK1_50'",
+      "slack_ns": 9.28,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'tc_clk_16M'",
+      "slack_ns": 9.283,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'FPGA_CLK2_50'",
+      "slack_ns": 9.327,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'FPGA_CLK3_50'",
+      "slack_ns": 9.754,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Slow 1100mV -40C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 18.911,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 3.324,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'tc_clk_8M'",
+      "slack_ns": 3.453,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'tc_clk_16M'",
+      "slack_ns": 4.755,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 4.834,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'tc_clk_6M'",
+      "slack_ns": 5.087,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'tc_clk_4M'",
+      "slack_ns": 5.59,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 6.447,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'spi_sck'",
+      "slack_ns": 6.996,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'FPGA_CLK1_50'",
+      "slack_ns": 11.82,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'FPGA_CLK2_50'",
+      "slack_ns": 16.051,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Setup 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 28.382,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'tc_clk_4M'",
+      "slack_ns": 0.012,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'tc_clk_16M'",
+      "slack_ns": 0.04,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.103,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'FPGA_CLK1_50'",
+      "slack_ns": 0.149,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.171,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 0.176,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.177,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'FPGA_CLK2_50'",
+      "slack_ns": 0.18,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'tc_clk_8M'",
+      "slack_ns": 0.181,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'spi_sck'",
+      "slack_ns": 0.188,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Hold 'tc_clk_6M'",
+      "slack_ns": 0.334,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Recovery 'tc_clk_8M'",
+      "slack_ns": 4.58,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Recovery 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 5.052,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Recovery 'tc_clk_4M'",
+      "slack_ns": 5.925,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Recovery 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 8.515,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Recovery 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 8.582,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Recovery 'FPGA_CLK1_50'",
+      "slack_ns": 17.281,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Removal 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.333,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Removal 'FPGA_CLK1_50'",
+      "slack_ns": 0.641,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Removal 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 0.673,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Removal 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.985,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Removal 'tc_clk_4M'",
+      "slack_ns": 1.492,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Removal 'tc_clk_8M'",
+      "slack_ns": 1.886,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.041,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]'",
+      "slack_ns": 1.122,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.196,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 2.244,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 3.903,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 4.084,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'spi_sck'",
+      "slack_ns": 4.576,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'FPGA_CLK1_50'",
+      "slack_ns": 9.103,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'FPGA_CLK2_50'",
+      "slack_ns": 9.141,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'tc_clk_8M'",
+      "slack_ns": 9.315,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'FPGA_CLK3_50'",
+      "slack_ns": 9.347,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'tc_clk_6M'",
+      "slack_ns": 9.469,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'tc_clk_4M'",
+      "slack_ns": 9.517,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'tc_clk_16M'",
+      "slack_ns": 9.519,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 100C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 19.233,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 3.874,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'tc_clk_8M'",
+      "slack_ns": 5.078,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 5.765,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'tc_clk_16M'",
+      "slack_ns": 5.957,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'tc_clk_6M'",
+      "slack_ns": 6.113,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'tc_clk_4M'",
+      "slack_ns": 6.404,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 7.006,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'spi_sck'",
+      "slack_ns": 7.548,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'FPGA_CLK1_50'",
+      "slack_ns": 12.636,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'FPGA_CLK2_50'",
+      "slack_ns": 16.661,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Setup 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 29.735,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'tc_clk_4M'",
+      "slack_ns": 0.019,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'tc_clk_16M'",
+      "slack_ns": 0.045,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.083,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.104,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 0.128,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'FPGA_CLK1_50'",
+      "slack_ns": 0.136,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.159,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'tc_clk_8M'",
+      "slack_ns": 0.167,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'FPGA_CLK2_50'",
+      "slack_ns": 0.17,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'spi_sck'",
+      "slack_ns": 0.171,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Hold 'tc_clk_6M'",
+      "slack_ns": 0.24,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Recovery 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 5.286,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Recovery 'tc_clk_8M'",
+      "slack_ns": 5.75,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Recovery 'tc_clk_4M'",
+      "slack_ns": 6.639,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Recovery 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 8.77,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Recovery 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 8.89,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Recovery 'FPGA_CLK1_50'",
+      "slack_ns": 17.647,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Removal 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 0.251,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Removal 'FPGA_CLK1_50'",
+      "slack_ns": 0.548,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Removal 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 0.581,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Removal 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 0.834,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Removal 'tc_clk_4M'",
+      "slack_ns": 1.112,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Removal 'tc_clk_8M'",
+      "slack_ns": 1.141,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.041,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|fpll_0|fpll|vcoph[0]'",
+      "slack_ns": 1.122,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack_ns": 1.196,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'pll_hdmi|pll_hdmi_inst|altera_pll_i|cyclonev_pll|counter[0].output_counter|divclk'",
+      "slack_ns": 2.255,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'sysmem|fpga_interfaces|clocks_resets|h2f_user0_clk'",
+      "slack_ns": 3.905,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'emu|pll|pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 4.094,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'spi_sck'",
+      "slack_ns": 4.567,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'FPGA_CLK1_50'",
+      "slack_ns": 9.046,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'FPGA_CLK2_50'",
+      "slack_ns": 9.079,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'FPGA_CLK3_50'",
+      "slack_ns": 9.274,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'tc_clk_8M'",
+      "slack_ns": 9.322,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'tc_clk_6M'",
+      "slack_ns": 9.459,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'tc_clk_4M'",
+      "slack_ns": 9.48,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'tc_clk_16M'",
+      "slack_ns": 9.497,
+      "tns_ns": 0.0
+    },
+    {
+      "type": "Fast 1100mV -40C Model Minimum Pulse Width 'pll_audio|pll_audio_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack_ns": 19.235,
+      "tns_ns": 0.0
+    }
+  ]
+}

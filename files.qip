@@ -18,6 +18,7 @@ set_global_assignment -name QIP_FILE sys/pll_cfg.qip
 set_global_assignment -name QIP_FILE sys/pll_audio.qip
 set_global_assignment -name CDF_FILE jtag.cdf
 set_global_assignment -name QIP_FILE sys/sys.qip
+set_global_assignment -name SDC_FILE terracresta.sdc
 
 set_global_assignment -name SYSTEMVERILOG_FILE terracresta.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/video_timing.sv

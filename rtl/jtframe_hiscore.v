@@ -237,7 +237,10 @@ reg	[24:0]							ram_addr;					// Target RAM address for hiscore read/write
 reg	[24:0]							base_io_addr;
 wire	[23:0]							addr_base /* synthesis keep */;
 wire	[(CFG_LENGTHWIDTH*8)-1:0]	length;
-wire	[24:0]							end_addr = (addr_base + length - 1'b1);
+// La dirección final se necesita después de emitir y completar el acceso
+// al primer byte, no en el ciclo de cambio del descriptor.
+(* dont_retime *) reg [24:0] end_addr;
+always @(posedge clk) end_addr <= addr_base + length - 1'b1;
 reg	[HS_SCOREWIDTH-1:0]			data_addr;
 reg	[HS_SCOREWIDTH-1:0]			buffer_addr;
 wire	[7:0]								start_val /* synthesis keep */;
